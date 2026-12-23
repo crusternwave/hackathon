@@ -1,15 +1,5 @@
-"""
-LibraryPro - Library Book & Borrowing Management System
-Problem Statement 12 (UE26CS151A Hackathon Level 3)
 
-Features:
-  A. Book Inventory Management (add, display, search, update, zero-copy, category-wise)
-  B. Borrowing Management (register members, issue, return, overdue fine calculation)
-  C. Library Analytics (top 3, active member, total fines, avg duration, category stats, never borrowed)
-  D. Reports & Data Management (CSV for books & members, JSON for borrowings, monthly TXT report)
 
-Run this file in Python IDLE (press F5) or terminal: python library_pro.py
-"""
 
 import csv
 import json
