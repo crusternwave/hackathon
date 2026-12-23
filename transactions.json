@@ -1,0 +1,102 @@
+[
+    {
+        "member_id": 1,
+        "book_id": 101,
+        "issue_date": "2026-11-20",
+        "due_date": "2026-12-04",
+        "return_date": "2026-12-02",
+        "status": "Returned",
+        "fine": 0,
+        "duration": 12
+    },
+    {
+        "member_id": 2,
+        "book_id": 101,
+        "issue_date": "2026-11-25",
+        "due_date": "2026-12-09",
+        "return_date": "2026-12-13",
+        "status": "Returned",
+        "fine": 20,
+        "duration": 18
+    },
+    {
+        "member_id": 1,
+        "book_id": 101,
+        "issue_date": "2026-12-05",
+        "due_date": "2026-12-19",
+        "return_date": "2026-12-15",
+        "status": "Returned",
+        "fine": 0,
+        "duration": 10
+    },
+    {
+        "member_id": 3,
+        "book_id": 101,
+        "issue_date": "2026-12-20",
+        "due_date": "2027-01-03",
+        "return_date": null,
+        "status": "Issued",
+        "fine": 0,
+        "duration": 0
+    },
+    {
+        "member_id": 1,
+        "book_id": 102,
+        "issue_date": "2026-11-22",
+        "due_date": "2026-12-06",
+        "return_date": "2026-12-10",
+        "status": "Returned",
+        "fine": 20,
+        "duration": 18
+    },
+    {
+        "member_id": 4,
+        "book_id": 102,
+        "issue_date": "2026-12-01",
+        "due_date": "2026-12-15",
+        "return_date": "2026-12-12",
+        "status": "Returned",
+        "fine": 0,
+        "duration": 11
+    },
+    {
+        "member_id": 2,
+        "book_id": 102,
+        "issue_date": "2026-12-18",
+        "due_date": "2027-01-01",
+        "return_date": null,
+        "status": "Issued",
+        "fine": 0,
+        "duration": 0
+    },
+    {
+        "member_id": 1,
+        "book_id": 103,
+        "issue_date": "2026-12-01",
+        "due_date": "2026-12-15",
+        "return_date": "2026-12-18",
+        "status": "Returned",
+        "fine": 15,
+        "duration": 17
+    },
+    {
+        "member_id": 3,
+        "book_id": 103,
+        "issue_date": "2026-12-19",
+        "due_date": "2027-01-02",
+        "return_date": null,
+        "status": "Issued",
+        "fine": 0,
+        "duration": 0
+    },
+    {
+        "member_id": 4,
+        "book_id": 104,
+        "issue_date": "2026-12-03",
+        "due_date": "2026-12-17",
+        "return_date": "2026-12-13",
+        "status": "Returned",
+        "fine": 0,
+        "duration": 10
+    }
+]

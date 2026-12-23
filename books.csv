@@ -1,9 +1,8 @@
-book_id,title,author,category,price,available_copies
-B101,Python Crash Course,Eric Matthes,Programming,650.0,3
-B102,Clean Code,Robert C. Martin,Programming,850.0,0
-B103,Atomic Habits,James Clear,Self-Help,499.0,2
-B104,Sapiens,Yuval Noah Harari,History,599.0,2
-B105,A Brief History of Time,Stephen Hawking,Science,450.0,4
-B106,The Alchemist,Paulo Coelho,Fiction,350.0,3
-58,harry potter,ffk,novel,8980.0,1
-B001,harry,jk rowling,novel,4000.0,2
+id,title,author,category,price,copies,borrow_count
+101,Python Crash Course,Eric Matthes,Programming,650.0,3,4
+102,Clean Code,Robert C. Martin,Programming,850.0,0,3
+103,Atomic Habits,James Clear,Self-Help,499.0,2,2
+104,Sapiens,Yuval Noah Harari,History,599.0,2,1
+105,A Brief History of Time,Stephen Hawking,Science,450.0,4,0
+106,The Alchemist,Paulo Coelho,Fiction,350.0,3,0
+107,Harry Potter,J. K. Rowling,Novel,899.0,2,0
