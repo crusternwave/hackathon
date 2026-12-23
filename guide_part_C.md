@@ -1,70 +1,149 @@
-# Part C Guide — Library Analytics (`code.py`)
+# Part C Guide (Person 3) — Library Analytics
 
-**Covers:** Lines `316–422` of [code.py](code.py) (Menu options **10–15**)  
-**Goal:** Turn raw books, members, and transaction records into useful summary insights.
+**Covers:** Lines `262–372` of [code.py](code.py) (Menu options **10–15**)  
+**Goal:** Analyze books, members, and transactions to produce six summary insights.
+
+---
+
+## Your Exact Code (`code.py`, Lines `262–372`)
+
+```python
+    # ==================================
+    # PART C (PERSON 3): LIBRARY ANALYTICS
+    # ==================================
+
+    # 1. Top 3 most borrowed books
+    def top_books(self):
+        temp = self.books.copy()
+
+        temp.sort(key=lambda b: b["borrow_count"], reverse=True)
+
+        print("\nTop 3 Most Borrowed Books:")
+
+        for book in temp[:3]:
+            print(book["title"], "-", book["borrow_count"])
+
+    # 2. Most active member
+    def active_member(self):
+        if len(self.members) == 0:
+            print("No members found!")
+            return
+
+        counts = {}
+
+        for t in self.transactions:
+            mid = t["member_id"]
+
+            if mid not in counts:
+                counts[mid] = 0
+
+            counts[mid] += 1
+
+        max_count = 0
+        active_id = None
+
+        for mid in counts:
+            if counts[mid] > max_count:
+                max_count = counts[mid]
+                active_id = mid
+
+        if active_id is None:
+            print("No borrowing records!")
+            return
+
+        for member in self.members:
+            if member["id"] == active_id:
+                print("Most Active Member:", member["name"])
+                print("Books Borrowed:", max_count)
+                return
+
+    # 3. Total overdue fines
+    def total_fines(self):
+        total = 0
+
+        for t in self.transactions:
+            total += t["fine"]
+
+        print("Total Overdue Fines: Rs.", total)
+
+    # 4. Average borrowing duration
+    def average_duration(self):
+        total = 0
+        count = 0
+
+        for t in self.transactions:
+            if t["status"] == "Returned":
+                total += t["duration"]
+                count += 1
+
+        if count == 0:
+            print("No completed borrowing records!")
+            return
+
+        average = total / count
+
+        print("Average Borrowing Duration:", average, "days")
+
+    # 5. Category-wise borrowing statistics
+    def category_statistics(self):
+        categories = {}
+
+        for t in self.transactions:
+
+            for book in self.books:
+
+                if book["id"] == t["book_id"]:
+
+                    category = book["category"]
+
+                    if category not in categories:
+                        categories[category] = 0
+
+                    categories[category] += 1
+
+        print("\nCategory-wise Borrowing Statistics:")
+
+        for category in categories:
+            print(category, ":", categories[category])
+
+    # 6. Books never borrowed
+    def never_borrowed(self):
+        print("\nBooks Never Borrowed:")
+
+        found = False
+
+        for book in self.books:
+            if book["borrow_count"] == 0:
+                print(book["title"])
+                found = True
+
+        if not found:
+            print("All books have been borrowed!")
+```
 
 ---
 
 ## Function-by-Function Explanation
-
-### 1. `top_books()` — Lines `320–329`
-- Makes a copy of `self.books` (`temp = self.books.copy()`) so the original list order is **not** changed.
-- Sorts `temp` in descending order by `borrow_count`:
-  ```python
-  temp.sort(key=lambda b: b["borrow_count"], reverse=True)
-  ```
-- Slices the first 3 items (`temp[:3]`) and prints each title and borrow count.
-
-### 2. `active_member()` — Lines `331–362`
-- Checks if `self.members` is empty.
-- Builds a dictionary `counts` mapping each `member_id` to how many times they appear in `self.transactions`.
-- Loops through `counts` to track the highest count (`max_count`) and the matching member ID (`active_id`).
-- If `active_id` is `None` (no transactions), prints `"No borrowing records!"`.
-- Otherwise, looks up the member's name in `self.members` and prints the name and borrow count.
-
-### 3. `total_fines()` — Lines `364–371`
-- Initializes `total = 0`.
-- Loops through every transaction in `self.transactions` and adds `t["fine"]` to `total`.
-- Prints the total overdue fines collected.
-
-### 4. `average_duration()` — Lines `373–389`
-- Initializes `total = 0` and `count = 0`.
-- Loops through `self.transactions`, and **only for returned books** (`t["status"] == "Returned"`), adds `t["duration"]` to `total` and increments `count`.
-- Checks `if count == 0:` to prevent a **ZeroDivisionError**.
-- Calculates `average = total / count` and prints it in days.
-
-### 5. `category_statistics()` — Lines `391–409`
-- Creates an empty dictionary `categories = {}`.
-- For each transaction in `self.transactions`, finds the matching book in `self.books` (`book["id"] == t["book_id"]`), gets its `category`, and increments `categories[category]`.
-- Prints each category and its total number of borrowings.
-
-### 6. `never_borrowed()` — Lines `411–422`
-- Uses a `found = False` flag.
-- Loops through `self.books` and prints the title of every book where `book["borrow_count"] == 0`.
-- If none match, prints `"All books have been borrowed!"`.
-
----
-
-## Key Python Concepts Used
-- List copying (`.copy()`) to avoid modifying original order
-- Custom sorting with `.sort(key=lambda ..., reverse=True)` and slicing (`[:3]`)
-- Frequency counting with a dictionary (`counts = {}`)
-- Guarding against division by zero (`if count == 0:`)
-- Accumulator pattern (`total += ...`)
+1. **`top_books()` (Lines `267–275`):** Copies `self.books` so original order is untouched, sorts descending by `borrow_count` using `lambda`, and prints the top 3 (`temp[:3]`).
+2. **`active_member()` (Lines `278–309`):** Counts borrowings per `member_id` in a `counts` dictionary, finds the highest count (`max_count`), and prints the matching member's name from `self.members`.
+3. **`total_fines()` (Lines `312–318`):** Loops through all transactions and adds `t["fine"]` to `total`.
+4. **`average_duration()` (Lines `321–336`):** Sums `duration` only for `"Returned"` transactions, checks `if count == 0:` to prevent `ZeroDivisionError`, and prints `total / count`.
+5. **`category_statistics()` (Lines `339–358`):** Links each transaction's `book_id` to its book's `category` and counts borrows per category in a dictionary.
+6. **`never_borrowed()` (Lines `361–372`):** Prints every book where `borrow_count == 0`, using a `found` flag if all books have been borrowed.
 
 ---
 
 ## Short Script (What to Say)
-> "Part C computes six analytics from our stored records. `top_books()` copies and sorts books by `borrow_count` descending to show the top 3. `active_member()` counts transactions per member ID using a dictionary and finds the maximum. `total_fines()` sums all recorded fines. `average_duration()` averages the duration of returned books while guarding against division by zero. `category_statistics()` matches each transaction to its book's category to count borrows per category. Finally, `never_borrowed()` lists books whose `borrow_count` is still zero."
+> "I handled **Part C: Library Analytics** (menu options 10–15). `top_books()` copies and sorts books by `borrow_count` descending to show the top 3. `active_member()` uses a dictionary to count transactions per member ID and finds the highest. `total_fines()` sums all fines across transactions. `average_duration()` averages the days for returned books while guarding against division by zero. `category_statistics()` counts borrowings per book category, and `never_borrowed()` lists books with `borrow_count == 0`."
 
 ---
 
 ## Likely Viva Questions
-1. **Why use `self.books.copy()` before calling `.sort()`?**  
-   Because `.sort()` modifies the list in place; copying keeps `self.books` in its original order.
+1. **Why use `self.books.copy()` before sorting?**  
+   Because `.sort()` changes the list in place; copying preserves the original order of `self.books`.
 2. **What does `lambda b: b["borrow_count"]` do?**  
-   It is a short one-line function that tells `.sort()` which field inside each book dictionary to sort by.
-3. **Why does `average_duration()` only check transactions with `status == "Returned"`?**  
-   Because currently issued books haven't been returned yet, so their `duration` is still `0`.
-4. **What error would happen if `count == 0` was not checked?**  
-   `ZeroDivisionError` when computing `total / count`.
+   It tells `.sort()` which key inside each book dictionary to compare.
+3. **Why filter `t["status"] == "Returned"` in `average_duration()`?**  
+   Active loans have not been returned yet, so their `duration` is still `0`.
+4. **What happens if `count == 0` isn't checked?**  
+   Python raises a `ZeroDivisionError` when computing `total / count`.

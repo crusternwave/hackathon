@@ -1,18 +1,17 @@
-# Part B Guide — Borrowing Management (`code.py`)
+# Part B Guide (Person 2) — Borrowing Management
 
-**Covers:** Lines `183–314` of [code.py](code.py) (Menu options **7–9**)  
-**Goal:** Register library members, issue books with due dates, process returns, and calculate overdue fines.
+**Covers:** Lines `130–260` of [code.py](code.py) (Menu options **7–9**)  
+**Goal:** Register library members, issue books with 14-day due dates, process returns, and calculate overdue fines.
 
 ---
 
-## What Data Structures Are Used?
-
-1. **Member dictionary** (in `self.members`, saved to `members.json`):
+## What Data Structures You Manage
+1. **Member dictionary** (`self.members`, saved to `members.json`):
 ```python
 {"id": 1, "name": "Aarav"}
 ```
 
-2. **Transaction dictionary** (in `self.transactions`, saved to `transactions.json`):
+2. **Transaction dictionary** (`self.transactions`, saved to `transactions.json`):
 ```python
 {
     "member_id": 1,
@@ -28,63 +27,169 @@
 
 ---
 
-## Function-by-Function Explanation
+## Your Exact Code (`code.py`, Lines `130–260`)
 
-### 1. `register_member()` — Lines `187–206`
-- Reads Member ID (`int`).
-- Loops through `self.members` to prevent duplicate Member IDs.
-- Reads Member Name, creates a dictionary, appends it to `self.members`, and calls `self.save_members()` (`members.json`).
+```python
+    # ==================================
+    # PART B (PERSON 2): BORROWING MANAGEMENT
+    # ==================================
 
-### 2. `issue_book()` — Lines `208–269`
-- Reads Member ID and Book ID.
-- Searches `self.members` and `self.books` to find the matching member and book.
-- Runs **4 safety checks** before issuing:
-  1. `member is None` → `"Member not registered!"`
-  2. `book is None` → `"Book not found!"`
-  3. `book["copies"] <= 0` → `"Book is not available!"`
-  4. Duplicate active check → loops through `self.transactions` and blocks if the same member already has the same book with `status == "Issued"`.
-- Calculates dates automatically:
-  - `issue_date = date.today()`
-  - `due_date = issue_date + timedelta(days=14)` (14-day borrowing limit)
-- Creates the transaction dictionary (`status = "Issued"`, `return_date = None`, `fine = 0`, `duration = 0`) and appends it to `self.transactions`.
-- Updates the book:
-  - `book["copies"] -= 1`
-  - `book["borrow_count"] += 1`
-- Calls both `self.save_books()` and `self.save_transactions()`.
+    # 1. Register members
+    def register_member(self):
+        mid = int(input("Enter Member ID: "))
 
-### 3. `return_book()` — Lines `271–314`
-- Reads Member ID and Book ID.
-- Searches `self.transactions` for the matching active record (`status == "Issued"`).
-- Converts stored date strings back into `date` objects using `date.fromisoformat()`.
-- Computes:
-  - `overdue = (return_date - due_date).days` (sets `overdue = 0` if negative, meaning returned early or on time)
-  - `fine = overdue * 5` (Rs. 5 per late day)
-  - `duration = (return_date - issue_date).days`
-- Updates the transaction (`return_date`, `status = "Returned"`, `fine`, `duration`).
-- Adds 1 copy back to the matching book (`book["copies"] += 1`).
-- Calls `self.save_books()` and `self.save_transactions()`, then prints the return receipt.
+        for member in self.members:
+            if member["id"] == mid:
+                print("Member already exists!")
+                return
+
+        name = input("Enter Member Name: ")
+
+        member = {
+            "id": mid,
+            "name": name
+        }
+
+        self.members.append(member)
+        self.save_members()
+
+        print("Member registered successfully!")
+
+    # 2, 3 and 4. Issue books
+    def issue_book(self):
+        mid = int(input("Enter Member ID: "))
+        bid = int(input("Enter Book ID: "))
+
+        member = None
+        book = None
+
+        for m in self.members:
+            if m["id"] == mid:
+                member = m
+
+        for b in self.books:
+            if b["id"] == bid:
+                book = b
+
+        if member is None:
+            print("Member not registered!")
+            return
+
+        if book is None:
+            print("Book not found!")
+            return
+
+        if book["copies"] <= 0:
+            print("Book is not available!")
+            return
+
+        # Check for an existing issue of the same book
+        for t in self.transactions:
+            if (t["member_id"] == mid
+                and t["book_id"] == bid
+                and t["status"] == "Issued"):
+
+                print("This member already has this book!")
+                return
+
+        issue_date = date.today()
+        due_date = issue_date + timedelta(days=14)
+
+        transaction = {
+            "member_id": mid,
+            "book_id": bid,
+            "issue_date": str(issue_date),
+            "due_date": str(due_date),
+            "return_date": None,
+            "status": "Issued",
+            "fine": 0,
+            "duration": 0
+        }
+
+        self.transactions.append(transaction)
+
+        book["copies"] -= 1
+        book["borrow_count"] += 1
+
+        self.save_books()
+        self.save_transactions()
+
+        print("Book issued successfully!")
+        print("Issue Date:", issue_date)
+        print("Due Date:", due_date)
+
+    # 5 and 6. Return book and calculate fine
+    def return_book(self):
+        mid = int(input("Enter Member ID: "))
+        bid = int(input("Enter Book ID: "))
+
+        for t in self.transactions:
+
+            if (t["member_id"] == mid
+                and t["book_id"] == bid
+                and t["status"] == "Issued"):
+
+                return_date = date.today()
+                due_date = date.fromisoformat(t["due_date"])
+                issue_date = date.fromisoformat(t["issue_date"])
+
+                overdue = (return_date - due_date).days
+
+                if overdue < 0:
+                    overdue = 0
+
+                fine = overdue * 5
+
+                duration = (return_date - issue_date).days
+
+                t["return_date"] = str(return_date)
+                t["status"] = "Returned"
+                t["fine"] = fine
+                t["duration"] = duration
+
+                for book in self.books:
+                    if book["id"] == bid:
+                        book["copies"] += 1
+
+                self.save_books()
+                self.save_transactions()
+
+                print("Book returned successfully!")
+                print("Return Date:", return_date)
+                print("Overdue Days:", overdue)
+                print("Fine: Rs.", fine)
+                return
+
+        print("No active borrowing record found!")
+```
 
 ---
 
-## Key Python Concepts Used
-- `datetime.date.today()` and `timedelta(days=14)` for date math
-- `date.fromisoformat()` to convert `"YYYY-MM-DD"` strings back to `date` objects
-- Subtracting two dates gives a `timedelta`, and `.days` extracts the integer day count
-- Cross-checking between `self.members`, `self.books`, and `self.transactions`
+## Function-by-Function Explanation
+1. **`register_member()` (Lines `135–153`):** Checks for duplicate Member IDs, stores `{"id": mid, "name": name}` in `self.members`, and saves to `members.json`.
+2. **`issue_book()` (Lines `156–216`):**
+   - Checks **4 rules:** member is registered, book exists, `copies > 0`, and the member does not already have this same book issued.
+   - Sets `issue_date = date.today()` and `due_date = issue_date + timedelta(days=14)`.
+   - Appends the new transaction with `status = "Issued"`, decreases `book["copies"]` by `1`, increases `book["borrow_count"]` by `1`, and saves both `books.csv` and `transactions.json`.
+3. **`return_book()` (Lines `219–260`):**
+   - Finds the active transaction (`status == "Issued"`).
+   - Uses `date.fromisoformat()` to convert date strings back into `date` objects.
+   - Calculates `overdue = max(0, (return_date - due_date).days)`, `fine = overdue * 5` (Rs. 5/day), and `duration = (return_date - issue_date).days`.
+   - Marks the transaction `"Returned"`, adds `1` copy back to the book, and saves both files.
 
 ---
 
 ## Short Script (What to Say)
-> "Part B handles the complete borrowing lifecycle. First, `register_member()` adds unique members to `members.json`. In `issue_book()`, we verify the member is registered, the book exists, copies are available, and the member doesn't already hold that book; then we assign today's date and a 14-day due date, reduce copies by 1, and increase `borrow_count` by 1. In `return_book()`, we calculate overdue days by subtracting `due_date` from `return_date`, charge Rs. 5 per late day, record the borrowing duration, mark the transaction as `'Returned'`, and restore the copy count."
+> "I handled **Part B: Borrowing Management** (menu options 7–9). `register_member()` adds unique members to `members.json`. In `issue_book()`, we verify the member, book, available copies, and make sure there is no duplicate active issue; then we record today's date, set a 14-day due date, reduce copies by 1, and increment `borrow_count`. In `return_book()`, we calculate overdue days, multiply by Rs. 5 per day for the fine, compute borrowing duration, mark the record as `'Returned'`, and restore the copy count."
 
 ---
 
 ## Likely Viva Questions
-1. **How do you prevent a book from being issued when out of stock?**  
+1. **How do you prevent issuing an out-of-stock book?**  
    With `if book["copies"] <= 0: print("Book is not available!"); return`.
-2. **How do you prevent a negative fine when a book is returned early?**  
-   With `if overdue < 0: overdue = 0`, so `fine = overdue * 5` becomes `0`.
-3. **Why convert `due_date` using `date.fromisoformat()`?**  
-   JSON stores dates as plain text strings, and Python can only subtract `date` objects, not strings.
-4. **Why do both `issue_book()` and `return_book()` save two files?**  
-   Because both the book's copy count (`books.csv`) and the transaction record (`transactions.json`) change.
+2. **How do you avoid a negative fine on early returns?**  
+   With `if overdue < 0: overdue = 0`, so `fine` becomes `0`.
+3. **Why use `date.fromisoformat()`?**  
+   Because JSON stores dates as strings, and subtraction requires `date` objects.
+4. **Why save two files when issuing/returning?**  
+   Because both the book copy count (`books.csv`) and transaction log (`transactions.json`) are updated.

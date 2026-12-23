@@ -1,4 +1,3 @@
-
 import csv
 import json
 import os
@@ -17,57 +16,7 @@ class Library:
         self.load_transactions()
 
     # ==================================
-    # D. DATA MANAGEMENT
-    # ==================================
-
-    # Save books in CSV
-    def save_books(self):
-        with open("books.csv", "w", newline="") as file:
-            fields = ["id", "title", "author", "category",
-                      "price", "copies", "borrow_count"]
-
-            writer = csv.DictWriter(file, fieldnames=fields)
-            writer.writeheader()
-            writer.writerows(self.books)
-
-    # Load books from CSV
-    def load_books(self):
-        if os.path.exists("books.csv"):
-            with open("books.csv", "r") as file:
-                reader = csv.DictReader(file)
-
-                for row in reader:
-                    row["id"] = int(row["id"])
-                    row["price"] = float(row["price"])
-                    row["copies"] = int(row["copies"])
-                    row["borrow_count"] = int(row["borrow_count"])
-
-                    self.books.append(row)
-
-    # Save members in JSON
-    def save_members(self):
-        with open("members.json", "w") as file:
-            json.dump(self.members, file, indent=4)
-
-    # Load members from JSON
-    def load_members(self):
-        if os.path.exists("members.json"):
-            with open("members.json", "r") as file:
-                self.members = json.load(file)
-
-    # Save borrowing transactions in JSON
-    def save_transactions(self):
-        with open("transactions.json", "w") as file:
-            json.dump(self.transactions, file, indent=4)
-
-    # Load borrowing transactions from JSON
-    def load_transactions(self):
-        if os.path.exists("transactions.json"):
-            with open("transactions.json", "r") as file:
-                self.transactions = json.load(file)
-
-    # ==================================
-    # A. BOOK INVENTORY MANAGEMENT
+    # PART A (PERSON 1): BOOK INVENTORY MANAGEMENT
     # ==================================
 
     # 1. Add books
@@ -179,7 +128,7 @@ class Library:
                     print(book["title"])
 
     # ==================================
-    # B. BORROWING MANAGEMENT
+    # PART B (PERSON 2): BORROWING MANAGEMENT
     # ==================================
 
     # 1. Register members
@@ -311,7 +260,7 @@ class Library:
         print("No active borrowing record found!")
 
     # ==================================
-    # C. LIBRARY ANALYTICS
+    # PART C (PERSON 3): LIBRARY ANALYTICS
     # ==================================
 
     # 1. Top 3 most borrowed books
@@ -423,9 +372,56 @@ class Library:
             print("All books have been borrowed!")
 
     # ==================================
-    # D. MONTHLY LIBRARY REPORT
+    # PART D (PERSON 4): REPORTS, DATA MANAGEMENT & MENU
     # ==================================
 
+    # Save books in CSV
+    def save_books(self):
+        with open("books.csv", "w", newline="") as file:
+            fields = ["id", "title", "author", "category",
+                      "price", "copies", "borrow_count"]
+
+            writer = csv.DictWriter(file, fieldnames=fields)
+            writer.writeheader()
+            writer.writerows(self.books)
+
+    # Load books from CSV
+    def load_books(self):
+        if os.path.exists("books.csv"):
+            with open("books.csv", "r") as file:
+                reader = csv.DictReader(file)
+
+                for row in reader:
+                    row["id"] = int(row["id"])
+                    row["price"] = float(row["price"])
+                    row["copies"] = int(row["copies"])
+                    row["borrow_count"] = int(row["borrow_count"])
+
+                    self.books.append(row)
+
+    # Save members in JSON
+    def save_members(self):
+        with open("members.json", "w") as file:
+            json.dump(self.members, file, indent=4)
+
+    # Load members from JSON
+    def load_members(self):
+        if os.path.exists("members.json"):
+            with open("members.json", "r") as file:
+                self.members = json.load(file)
+
+    # Save borrowing transactions in JSON
+    def save_transactions(self):
+        with open("transactions.json", "w") as file:
+            json.dump(self.transactions, file, indent=4)
+
+    # Load borrowing transactions from JSON
+    def load_transactions(self):
+        if os.path.exists("transactions.json"):
+            with open("transactions.json", "r") as file:
+                self.transactions = json.load(file)
+
+    # Monthly library report
     def monthly_report(self):
         month = input("Enter Month (YYYY-MM): ")
 
@@ -450,10 +446,7 @@ class Library:
         print("Books Returned:", returned)
         print("Fines Collected: Rs.", fine)
 
-    # ==================================
-    # MAIN MENU
-    # ==================================
-
+    # Main menu
     def menu(self):
 
         while True:
@@ -536,27 +529,5 @@ class Library:
 
 
 # Create object and run program
-
 library = Library()
 library.menu()
-
-
-
-
-
-
-
-
-
-
-
-
-
-    
-
-
-
-
-    
-
-    
