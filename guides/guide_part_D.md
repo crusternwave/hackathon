@@ -1,6 +1,6 @@
 # Part D Guide (Person 4) — Reports, Data Management & Main Menu
 
-**Covers:** Lines `1–16` and `374–533` of [code.py](code.py) (Startup, CSV/JSON storage, Menu option **16**, and Menu loop **1–17**)  
+**Covers:** Lines `1–16` and `374–533` of [code.py](../code.py) (Startup, CSV/JSON storage, Menu option **16**, and Menu loop **1–17**)  
 **Goal:** Load and save data permanently in CSV & JSON files, generate monthly reports, and run the menu interface.
 
 ---

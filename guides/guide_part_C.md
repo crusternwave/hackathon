@@ -1,6 +1,6 @@
 # Part C Guide (Person 3) — Library Analytics
 
-**Covers:** Lines `262–372` of [code.py](code.py) (Menu options **10–15**)  
+**Covers:** Lines `262–372` of [code.py](../code.py) (Menu options **10–15**)  
 **Goal:** Analyze books, members, and transactions to produce six summary insights.
 
 ---

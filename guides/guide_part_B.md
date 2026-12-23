@@ -1,6 +1,6 @@
 # Part B Guide (Person 2) — Borrowing Management
 
-**Covers:** Lines `130–260` of [code.py](code.py) (Menu options **7–9**)  
+**Covers:** Lines `130–260` of [code.py](../code.py) (Menu options **7–9**)  
 **Goal:** Register library members, issue books with 14-day due dates, process returns, and calculate overdue fines.
 
 ---

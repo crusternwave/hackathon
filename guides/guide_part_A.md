@@ -1,6 +1,6 @@
 # Part A Guide (Person 1) — Book Inventory Management
 
-**Covers:** Lines `18–128` of [code.py](code.py) (Menu options **1–6**)  
+**Covers:** Lines `18–128` of [code.py](../code.py) (Menu options **1–6**)  
 **Goal:** Add, display, search, update, and organize all books in the library.
 
 ---
