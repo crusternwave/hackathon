@@ -1,0 +1,7 @@
+book_id,title,author,category,price,available_copies
+B101,Python Crash Course,Eric Matthes,Programming,650.0,3
+B102,Clean Code,Robert C. Martin,Programming,850.0,0
+B103,Atomic Habits,James Clear,Self-Help,499.0,2
+B104,Sapiens,Yuval Noah Harari,History,599.0,2
+B105,A Brief History of Time,Stephen Hawking,Science,450.0,4
+B106,The Alchemist,Paulo Coelho,Fiction,350.0,3

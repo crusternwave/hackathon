@@ -1,0 +1,68 @@
+[
+  {
+    "txn_id": "T1",
+    "book_id": "B101",
+    "member_id": "M001",
+    "issue_date": "2026-12-01",
+    "due_date": "2026-12-15",
+    "return_date": "2026-12-10",
+    "status": "Returned",
+    "overdue_days": 0,
+    "fine": 0
+  },
+  {
+    "txn_id": "T2",
+    "book_id": "B101",
+    "member_id": "M002",
+    "issue_date": "2026-12-01",
+    "due_date": "2026-12-15",
+    "return_date": "2026-12-19",
+    "status": "Returned",
+    "overdue_days": 4,
+    "fine": 20
+  },
+  {
+    "txn_id": "T3",
+    "book_id": "B103",
+    "member_id": "M001",
+    "issue_date": "2026-12-02",
+    "due_date": "2026-12-16",
+    "return_date": "2026-12-20",
+    "status": "Returned",
+    "overdue_days": 4,
+    "fine": 20
+  },
+  {
+    "txn_id": "T4",
+    "book_id": "B104",
+    "member_id": "M001",
+    "issue_date": "2026-12-05",
+    "due_date": "2026-12-19",
+    "return_date": "2026-12-15",
+    "status": "Returned",
+    "overdue_days": 0,
+    "fine": 0
+  },
+  {
+    "txn_id": "T5",
+    "book_id": "B102",
+    "member_id": "M003",
+    "issue_date": "2026-12-18",
+    "due_date": "2027-01-01",
+    "return_date": null,
+    "status": "Issued",
+    "overdue_days": 0,
+    "fine": 0
+  },
+  {
+    "txn_id": "T6",
+    "book_id": "B101",
+    "member_id": "M004",
+    "issue_date": "2026-12-20",
+    "due_date": "2027-01-03",
+    "return_date": null,
+    "status": "Issued",
+    "overdue_days": 0,
+    "fine": 0
+  }
+]
